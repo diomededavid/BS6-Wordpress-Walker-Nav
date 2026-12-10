@@ -1,0 +1,6 @@
+{
+  "name": "BS6 Walker Studio",
+  "description": "Bootstrap 6 and WordPress 7.0+ navbar walker refactoring workbench, code diff viewer, and live menu simulator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
