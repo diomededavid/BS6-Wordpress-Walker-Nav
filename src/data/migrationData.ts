@@ -173,16 +173,20 @@ if ( $has_children ) {
   },
   {
     id: 'nested-submenu-bug',
-    title: 'Fix nested submenu bug and emit Bootstrap 6 .submenu containers',
+    title: 'Strip colliding WordPress .menu-item on <li> & fix nested .submenu containers',
     category: 'bugs-a11y',
     categoryLabel: 'Bug Fixes & A11y',
     summary:
-      'The original BS5 walker erroneously added "dropdown-menu dropdown-menu-end" directly to the child <li> element. The refactored walker wraps nested parents inside <div class="submenu"> and omits <li> wrappers inside <div class="menu">.',
+      'WordPress core injects "menu-item" on every <li>, which collides with Bootstrap 6\'s .menu-item { width: 100%; } and forces desktop nav items to stack vertically. The refactored walker strips "menu-item" from top-level <li> elements and wraps nested parents in <div class="submenu">.',
     before: `if ($depth && $args->walker->has_children) {
   $classes[] = 'dropdown-menu dropdown-menu-end';
-}`,
+}
+// WordPress leaves 'menu-item' on every top-level <li>`,
     after: `if ( 0 === $depth ) {
-    // Emit <li class="nav-item ..."> only at top navbar level
+    $li_classes = array_merge(
+        array_diff( $classes, [ 'menu-item' ] ),
+        [ 'nav-item', 'nav-item-' . $item_id ]
+    );
 }
 if ( $depth > 0 && $has_children ) {
     $this->open_submenu_depths[ $depth ] = true;

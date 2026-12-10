@@ -147,11 +147,13 @@ class Bootstrap_6_WP_Nav_Menu_Walker extends Walker_Nav_Menu {
 			in_array( 'current-post-ancestor', $classes, true )
 		);
 
-		// Top-level navbar items live inside <ul class="nav navbar-nav"> as <li class="nav-item">.
+		// Top-level navbar items live inside <ul class="navbar-nav"> as <li class="nav-item">.
+		// Strip WordPress's built-in 'menu-item' class on <li> because Bootstrap 6 defines .menu-item { width: 100%; },
+		// which would otherwise force horizontal desktop nav items to wrap/stack vertically.
 		// Submenu items live inside <div class="menu"> directly as <a class="menu-item"> or <div class="submenu">.
 		if ( 0 === $depth ) {
 			$li_classes = array_merge(
-				$classes,
+				array_diff( $classes, [ 'menu-item' ] ),
 				[
 					'nav-item',
 					'nav-item-' . $item_id,

@@ -4,7 +4,7 @@
  * Uses native <dialog class="drawer"> + md:navbar-expand + .menu
  */
 ?>
-<nav class="navbar md:navbar-expand bg-1">
+<nav class="navbar md:navbar-expand w-100 bg-1">
 	<div class="container-fluid">
 		<a class="navbar-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>">
 			<?php bloginfo( 'name' ); ?>
@@ -45,7 +45,7 @@
 					'container'      => false,
 					'menu_class'     => '',
 					'fallback_cb'    => '__return_false',
-					'items_wrap'     => '<ul id="%1$s" class="nav navbar-nav me-auto %2$s">%3$s</ul>',
+					'items_wrap'     => '<ul id="%1$s" class="navbar-nav md:flex-row me-auto %2$s">%3$s</ul>',
 					'depth'          => 3,
 					'walker'         => new Bootstrap_6_WP_Nav_Menu_Walker(),
 				] );

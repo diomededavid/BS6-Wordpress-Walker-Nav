@@ -284,11 +284,13 @@ ${dividerHeaderLogic}
             in_array( 'current-post-ancestor', $classes, true )
         );
 
-        // Top-level navbar items live inside <ul class="nav navbar-nav"> as <li class="nav-item">.
+        // Top-level navbar items live inside <ul class="navbar-nav"> as <li class="nav-item">.
+        // Strip WordPress's built-in 'menu-item' class on <li> because Bootstrap 6 defines .menu-item { width: 100%; },
+        // which would otherwise force horizontal desktop nav items to wrap/stack vertically.
         // Submenu items live inside <div class="menu"> directly as <a class="menu-item"> or <div class="submenu">.
         if ( 0 === $depth ) {
             $li_classes = array_merge(
-                $classes,
+                array_diff( $classes, [ 'menu-item' ] ),
                 [
                     'nav-item',
                     'nav-item-' . $item_id,
@@ -421,7 +423,7 @@ export function generateHeaderTemplatePhp(options: WalkerOptions): string {
  * Uses native <dialog class="drawer"> + ${options.drawerBreakpoint}:navbar-expand + .menu
  */
 ?>
-<nav class="navbar ${options.drawerBreakpoint}:navbar-expand bg-1">
+<nav class="navbar ${options.drawerBreakpoint}:navbar-expand w-100 bg-1">
     <div class="container-fluid">
         <a class="navbar-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>">
             <?php bloginfo( 'name' ); ?>
@@ -462,7 +464,7 @@ export function generateHeaderTemplatePhp(options: WalkerOptions): string {
                     'container'      => false,
                     'menu_class'     => '',
                     'fallback_cb'    => '__return_false',
-                    'items_wrap'     => '<ul id="%1$s" class="nav navbar-nav me-auto %2$s">%3$s</ul>',
+                    'items_wrap'     => '<ul id="%1$s" class="navbar-nav ${options.drawerBreakpoint}:flex-row me-auto %2$s">%3$s</ul>',
                     'depth'          => ${depth},
                     'walker'         => new Bootstrap_6_WP_Nav_Menu_Walker(),
                 ] );
@@ -523,7 +525,7 @@ export function renderSimulatedHtml(
   options: WalkerOptions
 ): string {
   const lines: string[] = [];
-  lines.push(`<nav class="navbar ${options.drawerBreakpoint}:navbar-expand bg-1">`);
+  lines.push(`<nav class="navbar ${options.drawerBreakpoint}:navbar-expand w-100 bg-1">`);
   lines.push(`  <div class="container-fluid">`);
   lines.push(`    <a class="navbar-brand" href="/">Brand</a>`);
   lines.push(
@@ -541,7 +543,7 @@ export function renderSimulatedHtml(
   );
   lines.push(`      </div>`);
   lines.push(`      <div class="drawer-body mb-2 ${options.drawerBreakpoint}:mb-0">`);
-  lines.push(`        <ul id="menu-main-menu" class="nav navbar-nav me-auto">`);
+  lines.push(`        <ul id="menu-main-menu" class="navbar-nav ${options.drawerBreakpoint}:flex-row me-auto">`);
 
   const renderMenuChildren = (children: MenuNode[], depth: number, indent: string) => {
     lines.push(`${indent}<div class="menu depth-${depth - 1}">`);
